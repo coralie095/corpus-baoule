@@ -1,0 +1,11 @@
+backend/config/database.php
+backend/config/cloud.php
+temp/
+backend/api/temp/
+assets/audios/*
+assets/videos/*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
