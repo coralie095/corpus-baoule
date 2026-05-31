@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plateforme contributive de l'oral Baoulé</title>
+
+  <!-- Bibliothèques d'icônes font awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="plateforme">
+
+    <!-- ===========
+         ACCUEIL 
+    tutoriel video
+    ================ -->
+    <section class="ecran ecran-accueil style-or" id="accueil">
+      <div class="contenu-interieur">
+        <div class="centre">
+          <div class="video-tuto">
+            <video id="video-tuto" src="assets/videos/tuto.mp4" playsinline controls autoplay muted
+              preload="auto"></video>
+          </div>
+
+          <button class="btn-audio" id="replay-tuto-video" aria-label="rejouer la vidéo">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <div class="navigation-bas">
+          <button class="bouton-navigation" id="vers-consentement" aria-label="continuer">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============
+         CONSENTEMENT
+    =================== -->
+    <section class="ecran style-terre" id="consentement">
+      <div class="contenu-interieur">
+        <div class="entete">
+          <div class="icone-consentement">
+            <i class="fa-solid fa-shield-heart"></i>
+          </div>
+        </div>
+
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio aria-label="écouter">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" id="audio-consentement" src="assets/audios/consentement-baoule.wav"
+            preload="auto"></audio>
+
+          <div class="boite-consentement">
+            <h3 class="titre-consentement">Projet : constitution d'un corpus de la langue Baoulé</h3>
+            <br />
+            <p>texte sur le consentement à ajouter ici</p>
+          </div>
+
+          <div class="navigation-bas-double">
+            <button class="bouton-navigation" id="btn-consentement-oui" aria-label="j'accepte">
+              <i class="fa-solid fa-check"></i>
+            </button>
+
+            <button class="bouton-navigation bouton-danger" id="btn-consentement-non" aria-label="je refuse">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============
+         LOGIN PHONE
+    =================== -->
+    <section class="ecran style-terre" id="login-phone">
+      <div class="contenu-interieur">
+
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio aria-label="écouter la consigne">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" src="assets/audios/login-phone.wav" preload="auto"></audio>
+
+          <!-- code pays + téléphone -->
+          <div class="ecran-numero-container">
+            <div class="pays-selection" id="pays-selection">
+              <span class="pays-drapeau">🇨🇮</span>
+              <span class="pays-code">+225</span>
+              <i class="fa-solid fa-caret-down"></i>
+            </div>
+            <div class="ecran-numero" id="affichage-tel"></div>
+          </div>
+
+          <!-- menu-deroulant des pays -->
+          <div class="pays-dropdown" id="pays-dropdown">
+            <div class="pays-option" data-code="+225" data-flag="🇨🇮">🇨🇮 Côte d'Ivoire (+225)</div>
+            <div class="pays-option" data-code="+33" data-flag="🇫🇷">🇫🇷 France (+33)</div>
+            <div class="pays-option" data-code="+1" data-flag="🇺🇸">🇺🇸 USA (+1)</div>
+            <div class="pays-option" data-code="+32" data-flag="🇧🇪">🇧🇪 Belgique (+32)</div>
+            <div class="pays-option" data-code="+41" data-flag="🇨🇭">🇨🇭 Suisse (+41)</div>
+            <div class="pays-option" data-code="+226" data-flag="🇧🇫">🇧🇫 Burkina Faso (+226)</div>
+            <div class="pays-option" data-code="+223" data-flag="🇲🇱">🇲🇱 Mali (+223)</div>
+            <div class="pays-option" data-code="+221" data-flag="🇸🇳">🇸🇳 Sénégal (+221)</div>
+            <div class="pays-option" data-code="+228" data-flag="🇹🇬">🇹🇬 Togo (+228)</div>
+            <div class="pays-option" data-code="+229" data-flag="🇧🇯">🇧🇯 Bénin (+229)</div>
+          </div>
+
+          <!-- pavé numérique tactile -->
+          <div class="pave-numerique">
+            <button class="touche-num" data-chiffre="1">1</button>
+            <button class="touche-num" data-chiffre="2">2</button>
+            <button class="touche-num" data-chiffre="3">3</button>
+            <button class="touche-num" data-chiffre="4">4</button>
+            <button class="touche-num" data-chiffre="5">5</button>
+            <button class="touche-num" data-chiffre="6">6</button>
+            <button class="touche-num" data-chiffre="7">7</button>
+            <button class="touche-num" data-chiffre="8">8</button>
+            <button class="touche-num" data-chiffre="9">9</button>
+
+            <div class="touche-vide"></div> <button class="touche-num" data-chiffre="0">0</button>
+            <button class="touche-effacer" id="btn-effacer-tel">
+              <i class="fa-solid fa-delete-left"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="navigation-bas">
+          <button class="bouton-navigation" id="valider-tel" aria-label="valider">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         AUTHENTIFICATION + TOTEM 
+    ============================== -->
+    <section class="ecran style-terre" id="authentification">
+      <div class="contenu-interieur">
+        <div class="bloc-audio-groupe">
+          <button class="btn-audio" data-play-audio aria-label="écouter">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </button>
+        </div>
+        <audio class="screen-audio" src="assets/audios/authentification.wav" preload="auto"></audio>
+
+        <div class="centre">
+          <div class="pattern-indication" id="pattern-indication">
+            <div class="step-dot actif" id="step-dot1"></div>
+            <div class="step-dot" id="step-dot2"></div>
+          </div>
+
+          <!-- zone de dessin du schéma de déverrouillage -->
+          <div class="boite-schema">
+            <div class="grille-points" aria-label="schéma de déverrouillage">
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="navigation-bas">
+          <button class="bouton-navigation cache" id="vers-totem" aria-label="continuer">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- écran de récupération de l'image totem -->
+    <section class="ecran style-terre" id="recovery-totem">
+      <div class="contenu-interieur">
+        <div class="bloc-audio-groupe">
+          <button class="btn-audio" data-play-audio aria-label="écouter">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+        <audio class="screen-audio" src="assets/audios/recuperation-totem.wav" preload="auto"></audio>
+
+        <div class="centre">
+          <div class="grille-totem" id="recovery-totem-grid">
+            <div class="case-totem" data-totem="1"><img src="assets/images/totem1.png" alt="image d'un pagne Baoulé">
+            </div>
+            <div class="case-totem" data-totem="2"><img src="assets/images/totem2.png" alt="image d'un pillon Baoulé">
+            </div>
+            <div class="case-totem" data-totem="3"><img src="assets/images/totem3.png"
+                alt="image d'un chapeau de roi Baoulé"></div>
+            <div class="case-totem" data-totem="4"><img src="assets/images/totem4.png" alt="image d'un tabouret Baoulé">
+            </div>
+            <div class="case-totem" data-totem="5"><img src="assets/images/totem5.png"
+                alt="image d'un collier traditionnel Baoulé en fossiles d'oursins"></div>
+            <div class="case-totem" data-totem="6"><img src="assets/images/totem6.png"
+                alt="image d'un plat à nourriture Baoulé"></div>
+            <div class="case-totem" data-totem="7"><img src="assets/images/totem7.png" alt="image d'un peigne Baoulé">
+            </div>
+            <div class="case-totem" data-totem="8"><img src="assets/images/totem8.png"
+                alt="image d'un balance Baoulé pour la pesée de l'or"></div>
+            <div class="case-totem" data-totem="9"><img src="assets/images/totem9.png"
+                alt="image d'un pot à médicaments Baoulé"></div>
+          </div>
+        </div>
+
+        <div class="navigation-bas">
+          <button class="bouton-navigation" id="recovery-verify-totem" aria-label="vérifier">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- écran du nouveau schéma -->
+    <section class="ecran style-terre" id="recovery-pattern">
+      <div class="contenu-interieur">
+
+        <div class="bloc-audio-groupe">
+          <button class="btn-audio" data-play-audio aria-label="écouter la consigne">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </button>
+        </div>
+        <audio class="screen-audio" src="assets/audios/nouveau-mdp.wav" preload="auto"></audio>
+        <div class="centre">
+          <div class="pattern-indication" id="recovery-pattern-step-indicator">
+            <div class="step-dot actif" id="recovery-step-dot1"></div>
+            <div class="step-dot" id="recovery-step-dot2"></div>
+          </div>
+          <div class="boite-schema" id="recovery-pattern-box">
+            <div class="grille-points" aria-label="nouveau schéma">
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+              <div class="point"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- écran de création de compte : sélection du totem de sécurité -->
+    <section class="ecran style-terre" id="totem">
+      <div class="contenu-interieur">
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio aria-label="écouter">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" src="assets/audios/totem.wav" preload="auto"></audio>
+
+          <div class="grille-totem">
+            <div class="case-totem" data-totem="1">
+              <img src="assets/images/totem1.png" alt="totem 1">
+            </div>
+            <div class="case-totem" data-totem="2">
+              <img src="assets/images/totem2.png" alt="totem 2">
+            </div>
+            <div class="case-totem" data-totem="3">
+              <img src="assets/images/totem3.png" alt="totem 3">
+            </div>
+            <div class="case-totem" data-totem="4">
+              <img src="assets/images/totem4.png" alt="totem 4">
+            </div>
+            <div class="case-totem" data-totem="5">
+              <img src="assets/images/totem5.png" alt="totem 5">
+            </div>
+            <div class="case-totem" data-totem="6">
+              <img src="assets/images/totem6.png" alt="totem 6">
+            </div>
+            <div class="case-totem" data-totem="7">
+              <img src="assets/images/totem7.png" alt="totem 7">
+            </div>
+            <div class="case-totem" data-totem="8">
+              <img src="assets/images/totem8.png" alt="totem 8">
+            </div>
+            <div class="case-totem" data-totem="9">
+              <img src="assets/images/totem9.png" alt="totem 9">
+            </div>
+          </div>
+        </div>
+
+        <div class="navigation-bas">
+          <button class="bouton-navigation cache" id="totem-vers-profil" aria-label="continuer">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================
+         PROFIL
+    ================== -->
+    <section class="ecran style-terre" id="profil">
+      <div class="contenu-interieur">
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" id="profil-intro" aria-label="écouter">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+        </div>
+
+        <audio id="profil-audio" class="screen-audio" preload="auto"></audio>
+
+        <!-- AGE : jeune adulte ou ancien-->
+        <div class="groupe-choix" id="profil-age">
+          <div class="carte-choix actif" data-profil="jeune" data-play-audio="assets/audios/profil-age-jeune.wav"
+            aria-label="jeune">
+            <i class="fa-solid fa-person icone-age icone-petit"></i>
+          </div>
+          <div class="carte-choix" data-profil="adulte" data-play-audio="assets/audios/profil-age-adulte.wav"
+            aria-label="adulte">
+            <i class="fa-solid fa-person icone-age icone-moyen"></i>
+          </div>
+          <div class="carte-choix" data-profil="ancien" data-play-audio="assets/audios/profil-age-ancien.wav"
+            aria-label="ancien">
+            <i class="fa-solid fa-person-cane icone-age icone-grand"></i>
+          </div>
+        </div>
+
+        <!-- ZONE : côte d'ivoire ou diaspora -->
+        <div class="groupe-choix" id="profil-zone">
+          <div class="carte-choix actif" data-zone="ci" data-play-audio="assets/audios/profil-zone-ci.wav"
+            aria-label="Côte d'Ivoire">
+            <img class="icone-img" src="assets/images/ci.png" alt="Côte d'Ivoire">
+          </div>
+          <div class="carte-choix" data-zone="diaspora" data-play-audio="assets/audios/profil-zone-diaspora.wav"
+            aria-label="Diaspora">
+            <i class="fa fa-globe" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- CSP : école, champs, commerce, bureau, maison-->
+        <div class="groupe-choix csp-choix" id="profil-csp">
+          <div class="carte-choix actif" data-csp="ecole" data-play-audio="assets/audios/profil-csp-ecole.wav">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div class="carte-choix" data-csp="champs" data-play-audio="assets/audios/profil-csp-champs.wav">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="carte-choix" data-csp="commerce" data-play-audio="assets/audios/profil-csp-commerce.wav">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="carte-choix" data-csp="bureau" data-play-audio="assets/audios/profil-csp-bureau.wav">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div class="carte-choix" data-csp="maison" data-play-audio="assets/audios/profil-csp-maison.wav">
+            <i class="fa-solid fa-house"></i>
+          </div>
+        </div>
+
+        <div class="navigation-bas">
+          <button class="bouton-navigation" id="vers-themes" aria-label="terminer l'inscription">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========
+         THEMES
+    =============== -->
+    <section class="ecran style-terre" id="themes">
+      <div class="contenu-interieur">
+        <div class="nav-haut">
+          <div class="nav-centre"></div>
+          <button class="nav-btn" data-action="menu" aria-label="menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="bloc-audio-groupe">
+          <button class="btn-audio" data-play-audio aria-label="écouter">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </button>
+        </div>
+        <audio class="screen-audio" src="assets/audios/themes-intro.wav" preload="auto"></audio>
+
+        <div class="grille-themes" aria-label="choix du thèmes">
+          <div class="case-theme theme-cuisine" data-theme="cuisine">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div class="case-theme theme-histoire" data-theme="histoire">
+            <i class="fa-solid fa-landmark"></i>
+          </div>
+          <div class="case-theme theme-arts" data-theme="arts">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <div class="case-theme theme-espaces" data-theme="espaces">
+            <i class="fa-solid fa-house"></i>
+          </div>
+          <div class="case-theme theme-contes" data-theme="contes">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============
+         EXERCICES
+    ================= -->
+    <section class="ecran style-terre" id="exercices">
+      <div class="contenu-interieur">
+        <div class="nav-haut">
+          <button class="nav-btn" data-action="back" aria-label="retour"><i
+              class="fa-solid fa-chevron-left"></i></button>
+          <div class="nav-centre"></div>
+          <button class="nav-btn" data-action="menu" aria-label="menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="centre">
+          <div class="titre-theme-visuel">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio aria-label="écouter la consigne">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" src="" preload="auto"></audio>
+
+          <!-- liste des questions à débloquer au fur et à mesure -->
+          <div class="parcours-container" id="liste-parcours">
+            <button class="bouton-etape actif" data-ex="1" data-audio-consigne="assets/audios/cuisine-question-1.wav">
+              <div class="etape-indicateur">1</div>
+              <div class="etape-contenu">
+                <div class="etape-icone"><i class="fa-solid fa-hat-chef"></i></div>
+                <div class="etape-info">
+                  <div class="barre-progression-etape"></div>
+                </div>
+                <div class="etape-statut"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </button>
+
+            <button class="bouton-etape verrouille" data-ex="2" disabled>
+              <div class="etape-indicateur">2</div>
+              <div class="etape-contenu">
+                <div class="etape-icone"><i class="fa-solid fa-basket-shopping"></i></div>
+                <div class="etape-statut"><i class="fa-solid fa-lock"></i></div>
+              </div>
+            </button>
+
+            <button class="bouton-etape verrouille" data-ex="3" disabled>
+              <div class="etape-indicateur">3</div>
+              <div class="etape-contenu">
+                <div class="etape-icone"><i class="fa-solid fa-mortar-pestle"></i></div>
+                <div class="etape-statut"><i class="fa-solid fa-lock"></i></div>
+              </div>
+            </button>
+
+            <button class="bouton-etape verrouille" data-ex="4" disabled>
+              <div class="etape-indicateur">4</div>
+              <div class="etape-contenu">
+                <div class="etape-icone"><i class="fa-solid fa-trophy"></i></div>
+                <div class="etape-statut"><i class="fa-solid fa-lock"></i></div>
+              </div>
+            </button>
+
+            <button class="bouton-etape verrouille" data-ex="5" disabled>
+              <div class="etape-indicateur">5</div>
+              <div class="etape-contenu">
+                <div class="etape-icone">
+                  <i class="fa-solid fa-drum"></i>
+                </div>
+                <div class="etape-statut"><i class="fa-solid fa-star"></i></div>
+              </div>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========
+         MICRO
+    ============== -->
+    <section class="ecran style-terre" id="micro">
+      <div class="contenu-interieur">
+        <div class="nav-haut">
+          <button class="nav-btn" data-action="back" aria-label="retour">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="nav-centre"></div>
+          <button class="nav-btn" data-action="menu" aria-label="menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio aria-label="écouter la question">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" id="audio-consigne-micro" src="" preload="auto"></audio>
+
+          <div id="illustration-consigne" class="cache">
+            <img src="" alt="Illustration" id="img-exercice-visuel">
+          </div>
+
+          <div class="zone-centrale-micro">
+            <button class="bouton-micro-principal" id="bouton-micro" aria-label="enregistrer">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+
+            <div class="carte-apercu cache" id="zone-preview">
+              <audio id="lecteur-preview" controls></audio>
+            </div>
+          </div>
+
+          <div class="navigation-bas-envsuppr">
+            <button class="bouton-secondaire bouton-poubelle" aria-label="supprimer"><i
+                class="fa-solid fa-trash"></i></button>
+            <button class="bouton-secondaire bouton-envoyer" aria-label="envoyer"><i
+                class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+    </section>
+
+    <!-- =======
+        MENU
+    ============ -->
+    <section class="ecran style-indigo" id="menu">
+      <div class="contenu-interieur">
+        <div class="nav-haut">
+          <button class="nav-btn" data-action="back" aria-label="retour">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="nav-centre"></div>
+          <button class="nav-btn" data-action="menuClose" aria-label="fermer le menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="menu-audio">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" id="menu-audio-play" data-play-audio aria-label="lire l'audio">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+
+          <audio class="screen-audio" id="menu-audio" src="assets/audios/menu-profil.wav" preload="auto"></audio>
+        </div>
+
+        <div class="menu-grid">
+          <!-- accès aux statistiques dashboard -->
+          <button class="menu-item" data-go="dashboard" aria-label="profil">
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <!-- revoir le tutoriel -->
+          <button class="menu-item" data-action="replayTuto" aria-label="tutoriel">
+            <i class="fa-solid fa-circle-play"></i>
+          </button>
+          <!-- déconnexion -->
+          <button class="menu-item menu-logout" id="bouton-deconnexion" aria-label="déconnexion">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <button id="btn-ouvrir-legales" class="lien-discret">
+            Mentions légales
+          </button>
+          <div class="version-app">Corpus Baoulé v1.0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+              DASHBOARD
+    stat + trophées + suppression
+    ================================== -->
+    <section class="ecran style-indigo" id="dashboard">
+      <div class="contenu-interieur">
+
+        <div class="nav-haut">
+          <button class="nav-btn" data-action="back">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="nav-centre"></div>
+          <button class="nav-btn" data-action="menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio>
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" src="assets/audios/dashboard-intro.wav" preload="auto"></audio>
+
+          <!-- compteurs de performance : nombre d'audio, nombre d'exercices validés, temps d'audio et niveau -->
+          <div class="stats-direct-grid">
+            <div class="stat-direct-card">
+              <i class="fa-solid fa-microphone"></i>
+              <span class="stat-valeur" id="stat-total-mic">0</span>
+            </div>
+            <div class="stat-direct-card">
+              <i class="fa-solid fa-check"></i>
+              <span class="stat-valeur" id="stat-total-ok">0</span>
+            </div>
+            <div class="stat-direct-card">
+              <i class="fa-solid fa-clock"></i>
+              <span class="stat-valeur" id="stat-time">0m</span>
+            </div>
+            <div class="stat-direct-card">
+              <i class="fa-solid fa-star"></i>
+              <span class="stat-valeur" id="stat-level">0</span>
+            </div>
+          </div>
+
+          <div class="separateur-pagne"></div>
+
+          <!-- grille des trophées -->
+          <div class="section-titre-visuel titre-or"><i class="fa-solid fa-trophy"></i></div>
+          <div class="trophees-grid">
+            <div class="badge locked" data-id="bienvenue" data-audio="assets/audios/trophee-bienvenue.wav"
+              aria-label="Bienvenue">
+              <i class="fa-solid fa-door-open"></i>
+            </div>
+
+            <div class="badge locked" data-id="cuisine" data-audio="assets/audios/trophee-cuisine.wav"
+              aria-label="Cuisinier">
+              <i class="fa-solid fa-mortar-pestle"></i>
+            </div>
+
+            <div class="badge locked" data-id="histoire" data-audio="assets/audios/trophee-histoire.wav"
+              aria-label="Historien">
+              <i class="fa-solid fa-landmark"></i>
+            </div>
+
+            <div class="badge locked" data-id="arts" data-audio="assets/audios/trophee-arts.wav" aria-label="Artiste">
+              <i class="fa-solid fa-music"></i>
+            </div>
+
+            <div class="badge locked" data-id="espaces" data-audio="assets/audios/trophee-quotidien.wav"
+              aria-label="Explorateur">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+
+            <div class="badge locked" data-id="contes" data-audio="assets/audios/trophee-contes.wav"
+              aria-label="Conteur">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <div class="badge locked" data-id="duree" data-audio="assets/audios/trophee-duree-max.wav"
+              aria-label="Grande Voix">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+
+            <div class="badge locked" data-id="champion" data-audio="assets/audios/trophee-champion.wav"
+              aria-label="Grand Champion">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+          </div>
+
+          <div class="separateur-pagne"></div>
+
+          <!-- zone danger = suppression des enregistrements ou du compte+enregistrements -->
+          <div class="section-titre-visuel titre-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="zone-danger-container">
+            <button class="danger-btn" id="bouton-demander-suppr-donnees">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            <button class="danger-btn" id="bouton-demander-suppr-compte">
+              <i class="fa-solid fa-user-slash"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============
+         SIGNALEMENT
+    =================== -->
+    <section class="ecran style-terre" id="signalement">
+      <div class="contenu-interieur">
+        <div class="nav-haut">
+          <button class="nav-btn" data-action="back" aria-label="retour"><i
+              class="fa-solid fa-chevron-left"></i></button>
+          <div class="nav-centre"></div>
+          <button class="nav-btn" data-action="menu" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+
+        <div class="centre">
+          <div class="bloc-audio-groupe">
+            <button class="btn-audio" data-play-audio aria-label="écouter"><i
+                class="fa-solid fa-volume-high"></i></button>
+            <button class="btn-alerte" data-action="signaler" aria-label="signaler ce contenu">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </button>
+          </div>
+          <audio class="screen-audio" src="assets/audios/signalement-audio.wav" preload="auto"></audio>
+
+          <div class="signal-actions">
+            <button class="bouton-action bouton-oui" id="signal-oui" aria-label="oui"><i
+                class="fa-solid fa-check"></i></button>
+            <button class="bouton-action bouton-non" id="signal-non" aria-label="non"><i
+                class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============
+         MODALES
+    cachées par défaut
+    =================== -->
+
+    <!-- modale de déconnexion -->
+    <div class="fond-modale cache" id="modale-deconnexion">
+      <div class="boite-modale">
+        <i class="fa-solid fa-right-from-bracket icone-modale rouge"></i>
+        <div class="bloc-audio-modale">
+          <button class="bouton-audio-modale" id="btn-ecoute-deconnexion">
+            <i class=" fa-solid fa-volume-high"></i>
+          </button>
+          <audio id="audio-conf-deconnexion" src="assets/audios/confirmation-deconnection.wav"></audio>
+        </div>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="confirmer-deconnexion"><i class="fa-solid fa-check"></i></button>
+          <button class="bouton-action bouton-non" id="annuler-deconnexion"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales de suppression des enregistrements uniquement-->
+    <div class="fond-modale cache" id="modale-suppression-enregistrements">
+      <div class="boite-modale">
+        <i class="fa-solid fa-trash icone-modale rouge"></i>
+        <div class="bloc-audio-modale">
+          <button class="bouton-audio-modale" id="btn-ecoute-suppr-enr">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <audio id="audio-conf-suppr-enr" src="assets/audios/confirmation-suppression-enregistrement.wav"></audio>
+        </div>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="confirmer-suppr-enr"><i class="fa-solid fa-check"></i></button>
+          <button class="bouton-action bouton-non" id="annuler-suppr-enr"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales de suppression du compte dont les enregistrements-->
+    <div class="fond-modale cache" id="modale-suppression-compte">
+      <div class="boite-modale">
+        <i class="fa-solid fa-user-slash icone-modale rouge"></i>
+        <div class="bloc-audio-modale">
+          <button class="bouton-audio-modale" id="btn-ecoute-suppr-cpt">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <audio id="audio-conf-suppr-cpt" src="assets/audios/confirmation-suppression-compte.wav"></audio>
+        </div>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="confirmer-suppr-cpt"><i class="fa-solid fa-check"></i></button>
+          <button class="bouton-action bouton-non" id="annuler-suppr-cpt"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales de récompenses -->
+    <div class="fond-modale cache" id="modale-trophee">
+      <div class="boite-modale boite-trophee">
+        <div class="conteneur-image-trophee">
+          <i id="icone-trophee-dynamique" class="fa-solid fa-trophy icone-modale or"></i>
+        </div>
+        <audio id="lecteur-audio-recompense" src=""></audio>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="fermer-trophee"><i class="fa-solid fa-check"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales d'oubli du schéma-->
+    <div class="fond-modale cache" id="modale-oubli-schema">
+      <div class="boite-modale">
+        <i class="fa-solid fa-circle-question icone-modale or"></i>
+        <div class="bloc-audio-modale">
+          <button class="bouton-audio-modale" id="btn-ecoute-oubli">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <audio id="audio-oubli-schema" src="assets/audios/oubli-schema.wav"></audio>
+        </div>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="confirmer-oubli" aria-label="récupérer mon compte">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales de feedback -->
+    <div class="fond-modale cache" id="modale-feedback">
+      <div class="boite-modale">
+        <div class="grosse-icone" id="feedback-icone">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="actions-modale">
+          <button id="btn-feedback-ok" class="bouton-action bouton-oui">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales d'erreur d'upload (fichiers trop lourds par exemple)-->
+    <div class="fond-modale cache" id="modale-erreur-upload">
+      <div class="boite-modale">
+        <i class="fa-solid fa-triangle-exclamation icone-modale rouge"></i>
+        <div class="bloc-audio-modale">
+          <button class="bouton-audio-modale" id="btn-ecoute-erreur-upload">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <audio id="audio-erreur-fichier" src="assets/audios/erreur-fichier.wav" preload="auto"></audio>
+        </div>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="fermer-erreur-upload">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales d'audio trop court -->
+    <div class="fond-modale cache" id="modale-trop-court">
+      <div class="boite-modale">
+        <i class="fa-solid fa-hourglass-start icone-modale rouge"></i>
+        <div class="bloc-audio-modale">
+          <button class="bouton-audio-modale" id="btn-ecoute-trop-court">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <audio id="audio-trop-court" src="assets/audios/trop-court.wav"></audio>
+        </div>
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="fermer-trop-court">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- modales des mentsion légales-->
+    <div class="fond-modale cache" id="modale-legales">
+      <div class="boite-modale boite-legales">
+        <h3 class="titre-legales">Mentions Légales</h3>
+        <div class="contenu-scrollable-legales">
+          <ul class="liste-credits">
+            <h4>1. Crédits images</h4>
+            <li>
+              <strong>Icônes d'interface :</strong>
+              <a href="https://fontawesome.com/" target="_blank">Font Awesome</a> (Licence CC BY 4.0).
+            </li>
+            <br />
+            <li>
+              Les <strong>totems et l'image de l'exercice 2 du thème cuisine</strong> proviennent de <a
+                href="https://www.art-masque-africain.com/" target="_blank">art-masque-africain.com</a>.
+            </li>
+            <br />
+            <li>
+              <strong>Drapeau Côte d'Ivoire :</strong>
+              <p>source <a href="https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d%27Ivoire.svg"
+                  target="_blank">Wikimedia Commons</a>.</p>
+            </li>
+          </ul>
+          <br />
+          <h4>2. Crédits audio</h4>
+          <p>à remplir</p>
+          <br />
+          <h4>3. Hébergement et données</h4>
+          <p>à remplir</p>
+
+        </div>
+
+        <div class="actions-modale">
+          <button class="bouton-action bouton-oui" id="fermer-legales">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- scripts d'autentication -->
+    <script src="js/pattern-lock.js"></script>
+    <script src="js/auth-manager.js"></script>
+    <!-- main application -->
+    <script src="main.js"></script>
+</body>
+
+</html>
