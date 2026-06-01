@@ -60,7 +60,7 @@ L'architecture prévoit une redondance des données pour garantir la pérennité
 
 1. **Cloner le projet :**
    ```bash
-   git clone https://github.com/votre-nom/corpus-baoule.git
+   git clone https://github.com/coralie095/corpus-baoule.git
    ```
 
 2. **Base de données :**
@@ -93,3 +93,11 @@ L'architecture prévoit une redondance des données pour garantir la pérennité
 └── 📁 sql/
     └── schema.sql             # schéma de la base de données
 ```
+
+## Équipe
+
+Ce projet a été réalisé dans le cadre du Master 2 à l'université de Grenoble Alpes en collaboration par :
+
+- [Coralie](https://github.com/coralie095)
+- [Eloise](https://github.com/Elo-hg)
+- [Sorin](https://github.com/thortle)
